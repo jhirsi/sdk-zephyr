@@ -1824,6 +1824,14 @@ void net_ipv6_nbr_set_reachable_timer(struct net_if *iface,
 {
 	uint32_t time;
 
+	/* A static entry never times out. Arming the timer would trip the
+	 * "Static entry shall never timeout" assertion in ipv6_nd_reachable_timeout(),
+	 * for example after a solicited NA for a static neighbor.
+	 */
+	if (nbr != NULL && net_ipv6_nbr_data(nbr)->state == NET_IPV6_NBR_STATE_STATIC) {
+		return;
+	}
+
 	time = net_if_ipv6_get_reachable_time(iface);
 
 	NET_ASSERT(time, "Zero reachable timeout!");
