@@ -1309,6 +1309,9 @@ int net_ipv6_send_na(struct net_if *iface, const struct net_in6_addr *src,
 	memset(na_hdr, 0, sizeof(struct net_icmpv6_na_hdr));
 
 	na_hdr->flags = flags;
+	if (IS_ENABLED(CONFIG_NET_IPV6_ND_NA_ROUTER_FLAG)) {
+		na_hdr->flags |= NET_ICMPV6_NA_FLAG_ROUTER;
+	}
 	net_ipv6_addr_copy_raw(na_hdr->tgt, (uint8_t *)tgt);
 
 	if (net_pkt_set_data(pkt, &na_access)) {

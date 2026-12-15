@@ -399,6 +399,18 @@ config NET_IPV6_RS_TIMEOUT
 	  The timeout in seconds between attempts to send a Router
 	  Solicitation message at startup.
 
+config NET_IPV6_ND_NA_ROUTER_FLAG
+	bool "Set the Router flag in transmitted Neighbor Advertisements"
+	depends on NET_IPV6_ND
+	help
+	  Set the R (Router) flag in every Neighbor Advertisement this node
+	  sends. Enable it on a node that acts as an IPv6 router, for example
+	  one that sends Router Advertisements itself. Hosts such as Windows
+	  remove a router from their default router list when it answers a
+	  Neighbor Unreachability Detection probe with R=0 (RFC 4861
+	  section 7.2.5), which drops the IPv6 default route until the next
+	  Router Advertisement arrives.
+
 config NET_IPV6_RA_RDNSS
 	bool "Support RA RDNSS option"
 	depends on NET_IPV6_ND
